@@ -11,6 +11,7 @@ services:
       - .env
     networks:
       - main_network
+      - backend_frontend_network
     ports:
       - "8001:8000"
     command: |
@@ -27,6 +28,8 @@ services:
     restart: always
     volumes:
       - ./frontend/app:/app
+    networks:
+      - backend_frontend_network
     env_file:
       - .env
     ports:
@@ -57,5 +60,7 @@ volumes:
   postgres_data:
 
 networks:
+  backend_frontend_network:
+    driver: bridge
   main_network:
     driver: bridge
