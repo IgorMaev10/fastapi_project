@@ -14,5 +14,6 @@ dependencies = [
     "logtail-python>=0.5.3",
     "psycopg2-binary>=2.9.13",
     "pwdlib[argon2]>=0.4.2",
+    "pyjwt>=2.15.1",
     "sqlalchemy[asyncio]>=2.1.8",
 ]
