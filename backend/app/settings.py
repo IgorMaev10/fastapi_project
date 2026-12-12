@@ -23,7 +23,11 @@ class PostgresSQLSettings(BaseSettings):
             f"{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
         )
 
-class Settings(CoreSettings, BetterStackSettings, PostgresSQLSettings):
+class JWTSettings(BaseSettings):
+    JWT_SECRET: str
+    JWT_ALGORITHM: str
+
+class Settings(CoreSettings, BetterStackSettings, PostgresSQLSettings, JWTSettings,):
     pass
 
 settings = Settings()
