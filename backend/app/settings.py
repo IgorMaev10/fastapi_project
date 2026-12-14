@@ -27,7 +27,13 @@ class JWTSettings(BaseSettings):
     JWT_SECRET: str
     JWT_ALGORITHM: str
 
-class Settings(CoreSettings, BetterStackSettings, PostgresSQLSettings, JWTSettings,):
+class RedisSettings(BaseSettings):
+    REDIS_USERNAME: str
+    REDIS_PASSWORD: str
+    REDIS_INTERNAL_PORT: int
+    REDIS_HOST: str
+
+class Settings(CoreSettings, BetterStackSettings, PostgresSQLSettings, JWTSettings, RedisSettings,):
     pass
 
 settings = Settings()
