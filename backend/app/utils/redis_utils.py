@@ -8,7 +8,6 @@ class RedisClient:
         port=settings.REDIS_INTERNAL_PORT,
         password=settings.REDIS_PASSWORD,
         username=settings.REDIS_USERNAME,
-        decode_responses=True
         )
 
     async def set_cache(self, key: str, value: str | int, ttl: int) -> None:
