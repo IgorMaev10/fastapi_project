@@ -17,7 +17,9 @@
             Dropdown
           </a>
           <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-            <li><a class="dropdown-item" href="#">Action</a></li>
+            {% if user %}
+              <li><a class="dropdown-item" href="#">{{ user.name }} моя інформація </a></li>
+            {% endif %}
             <li><a class="dropdown-item" href="#">Another action</a></li>
             <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" href="#">Something else here</a></li>
@@ -37,7 +39,11 @@
         </button>
       </form>
 
-      <a class="btn btn-primary btn-light bg-light" href="{{ url_for('register') }}" role="button">Зареєструватись</a>
+      {% if not user %}
+        <a class="btn btn-primary btn-light bg-light" href="{{ url_for('register') }}" role="button">Зареєструватись</a>
+      {% else %}
+        <a class="btn btn-primary btn-light bg-light" href="{{ url_for('logout') }}" role="button">{{ user.name }}, розлогуватись</a>
+      {% endif %}
 
     </div>
   </div>
